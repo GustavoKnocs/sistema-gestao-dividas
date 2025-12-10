@@ -2,7 +2,7 @@
 
 Projeto desenvolvido como parte da avaliação M3 da disciplina de Programação Web (Univali), focado em arquitetura Cliente-Servidor, persistência de dados e experiência do usuário (UX).
 
-![Screenshot do Projeto](data\print_system.png)
+![Screenshot do Projeto](data/print_system.png)
 
 ## 🎯 Objetivo
 Sistema web para cadastro, listagem e exclusão de dívidas de clientes, com suporte a upload de comprovantes (PDF) e funcionamento offline.
