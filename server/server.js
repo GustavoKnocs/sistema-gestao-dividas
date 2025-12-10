@@ -21,7 +21,6 @@ const storage = multer.diskStorage({
         cb(null, dir);
     },
     filename: (req, file, cb) => {
-        // Sanitiza o nome do arquivo também para evitar problemas no sistema de arquivos
         const nomeLimpo = file.originalname.replace(/[^a-zA-Z0-9.]/g, '_');
         cb(null, Date.now() + '-' + nomeLimpo);
     }
@@ -44,9 +43,9 @@ const DB_FILE = 'database.json';
 const sanitizarString = (str) => {
     if (typeof str !== 'string') return '';
     return str
-        .replace(/</g, "&lt;") // Troca < por &lt;
-        .replace(/>/g, "&gt;") // Troca > por &gt;
-        .trim(); // Remove espaços do começo e fim
+        .replace(/</g, "&lt;") 
+        .replace(/>/g, "&gt;") 
+        .trim(); 
 };
 
 // 2. Validador de Email simples (Regex)
@@ -57,7 +56,6 @@ const emailValido = (email) => {
 
 // 3. Validador de CPF (Formato XXX.XXX.XXX-XX)
 const cpfValido = (cpf) => {
-    // Regex estrita: 3 digitos, ponto, 3 digitos, ponto, 3 digitos, traço, 2 digitos
     const re = /^\d{3}\.\d{3}\.\d{3}\-\d{2}$/;
     return re.test(cpf);
 }
@@ -79,25 +77,21 @@ const salvarBanco = (data) => {
 
 // --- ROTAS ---
 
-// Rota Coringa para o Front-end (Precisa vir antes ou depois dependendo da ordem, 
-// mas geralmente definimos as rotas da API primeiro)
-// OBS: Deixarei no final para não conflitar com /api/
-
 // GET: Listar
 app.get('/api/dividas', (req, res) => {
     const dividas = lerBanco();
     res.json(dividas);
 });
 
-// POST: Criar (AGORA COM TRATAMENTO DE DADOS)
+// POST: Criar 
 app.post('/api/dividas', upload.single('comprovante'), (req, res) => {
     try {
         let { nome, cpf, email, endereco, valor, descricao, situacao, numeroProcesso } = req.body;
 
-        // --- ETAPA 1: Sanitização (Limpeza) ---
+        // --- ETAPA 1: Sanitização ---
         nome = sanitizarString(nome);
         cpf = sanitizarString(cpf);
-        email = sanitizarString(email).toLowerCase(); // Emails sempre minúsculos
+        email = sanitizarString(email).toLowerCase(); 
         endereco = sanitizarString(endereco);
         descricao = sanitizarString(descricao);
         situacao = sanitizarString(situacao);
@@ -106,27 +100,22 @@ app.post('/api/dividas', upload.single('comprovante'), (req, res) => {
         // --- ETAPA 2: Validação (Regras de Negócio) ---
         const erros = [];
 
-        // Validação Nome (Mínimo 3 letras, sem números soltos bizarros)
         if (!nome || nome.length < 3) erros.push("Nome deve ter no mínimo 3 caracteres.");
-        if (/^[\d\s]+$/.test(nome)) erros.push("Nome não pode conter apenas números."); // Impede "12345"
+        if (/^[\d\s]+$/.test(nome)) erros.push("Nome não pode conter apenas números."); 
 
-        // Validação CPF
         if (!cpf) erros.push("CPF é obrigatório.");
         else if (!cpfValido(cpf)) erros.push("CPF inválido. Use o formato 000.000.000-00.");
 
-        // Validação Email
         if (!email || !emailValido(email)) erros.push("E-mail inválido ou vazio.");
 
-        // Validação Descrição
         if (!descricao || descricao.length < 5) erros.push("Descrição muito curta.");
-        
-        // Validação Numérica Rigorosa (Valor)
+         
         const valorNumerico = parseFloat(valor);
         if (isNaN(valorNumerico)) {
             erros.push("O valor deve ser numérico.");
         } else if (valorNumerico <= 0) {
             erros.push("O valor da dívida deve ser maior que zero.");
-        } else if (valorNumerico > 10000000) { // Limite de 10 milhões (Realismo)
+        } else if (valorNumerico > 10000000) { 
             erros.push("Valor excede o limite permitido pelo sistema.");
         }
 
@@ -136,9 +125,8 @@ app.post('/api/dividas', upload.single('comprovante'), (req, res) => {
             erros.push("Situação inválida.");
         }
 
-        // Se houver erros, retorna 400 (Bad Request) e para aqui
-        if (erros.length > 0) {
-            // Se subiu arquivo mas deu erro, seria ideal deletar o arquivo aqui (boa prática)
+        // Se houver erros, retorna 400 
+        if (erros.length > 0) { 
             if (req.file && fs.existsSync(req.file.path)) {
                 fs.unlinkSync(req.file.path); 
             }
@@ -154,7 +142,7 @@ app.post('/api/dividas', upload.single('comprovante'), (req, res) => {
             cpf, 
             email,
             endereco: endereco || 'Não informado',
-            valor: valorNumerico, // Salva como número, não string
+            valor: valorNumerico, 
             descricao,
             situacao,
             numeroProcesso: numeroProcesso || 'N/A',
@@ -179,18 +167,15 @@ app.delete('/api/dividas/:id', (req, res) => {
     let dividas = lerBanco();
     const tamanhoOriginal = dividas.length;
 
-    // Encontra a dívida para tentar deletar o arquivo associado (Limpeza)
     const dividaParaDeletar = dividas.find(d => d.id === id);
     
     if (!dividaParaDeletar) {
         return res.status(404).json({ error: 'Dívida não encontrada.' });
     }
 
-    // Remove do Array
     dividas = dividas.filter(divida => divida.id !== id);
     salvarBanco(dividas);
-
-    // Remove o arquivo físico se existir
+r
     if (dividaParaDeletar.arquivo) {
         const caminhoArquivo = path.join(__dirname, 'uploads', dividaParaDeletar.arquivo);
         if (fs.existsSync(caminhoArquivo)) {
@@ -201,7 +186,6 @@ app.delete('/api/dividas/:id', (req, res) => {
     res.json({ message: 'Dívida excluída com sucesso.' });
 });
 
-// Rota Coringa para o Front-end (SPA) - Versão segura com Regex
 app.get(/(.*)/, (req, res) => {
     res.sendFile(path.join(__dirname, '../client/index.html'));
 });

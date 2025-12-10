@@ -2,7 +2,7 @@ const API_URL = 'http://localhost:3000/api/dividas';
 const statusEl = document.getElementById('status-conexao');
 const listaEl = document.getElementById('lista-dividas');
 
-// --- Requisito C: Cache LocalStorage ---
+//  Cache LocalStorage 
 function atualizarStatus(online) {
     if (online) {
         statusEl.textContent = 'Servidor Online';
@@ -21,7 +21,6 @@ async function carregarDividas() {
         
         const dados = await response.json();
         
-        // Sucesso: Salva no Cache e renderiza
         localStorage.setItem('dividas_cache', JSON.stringify(dados));
         renderizarLista(dados);
         atualizarStatus(true);
@@ -29,7 +28,6 @@ async function carregarDividas() {
     } catch (error) {
         console.warn('Erro de conexão:', error);
         
-        // Falha: Tenta ler do Cache
         const cache = localStorage.getItem('dividas_cache');
         if (cache) {
             renderizarLista(JSON.parse(cache));
@@ -53,7 +51,6 @@ function renderizarLista(lista) {
         const card = document.createElement('div');
         card.className = 'divida-card';
         
-        // Formata valor para moeda BRL
         const valorFormatado = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(divida.valor);
 
         card.innerHTML = `
