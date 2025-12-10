@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Dívidas | M3</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Gestão de Dívidas</h1>
+            <div id="status-conexao" class="status online">Servidor Online</div>
+        </header>
+
+        <main>
+            <section class="card form-section">
+                <h2>Nova Dívida</h2>
+                <form id="form-divida">
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>Nome Completo *</label>
+                            <input type="text" name="nome" required placeholder="Ex: João Silva">
+                        </div>
+                        <div class="input-group">
+                            <label>CPF *</label>
+                            <input type="text" name="cpf" required placeholder="000.000.000-00">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>E-mail *</label>
+                        <input type="email" name="email" required placeholder="joao@email.com">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Endereço</label>
+                        <input type="text" name="endereco" placeholder="Rua, Número, CEP...">
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>Valor (R$) *</label>
+                            <input type="number" step="0.01" name="valor" required placeholder="0.00">
+                        </div>
+                        <div class="input-group">
+                            <label>Situação *</label>
+                            <select name="situacao" required>
+                                <option value="Pendente">Pendente</option>
+                                <option value="Pago">Pago</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Descrição da Dívida *</label>
+                        <textarea name="descricao" required rows="2" placeholder="Ex: Compra de equipamentos..."></textarea>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>Nº Processo</label>
+                            <input type="text" name="numeroProcesso">
+                        </div>
+                        <div class="input-group">
+                            <label>Comprovante (PDF)</label>
+                            <input type="file" name="comprovante" accept="application/pdf">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Cadastrar Dívida</button>
+                </form>
+            </section>
+
+            <section class="list-section">
+                <h2>Registros Recentes</h2>
+                <div id="lista-dividas" class="cards-container">
+                    <p class="empty-msg">Carregando dados...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

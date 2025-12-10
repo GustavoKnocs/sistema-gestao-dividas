@@ -1,0 +1,5 @@
+node_modules/
+server/uploads/
+server/database.json
+.DS_Store
+.vscode/

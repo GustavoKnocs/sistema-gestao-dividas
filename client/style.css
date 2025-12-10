@@ -1,0 +1,76 @@
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --bg: #f3f4f6;
+    --card-bg: #ffffff;
+    --text: #1f2937;
+    --text-light: #6b7280;
+    --danger: #ef4444;
+    --success: #10b981;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+body { background-color: var(--bg); color: var(--text); padding: 20px; }
+
+.container { max-width: 1000px; margin: 0 auto; }
+
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 30px;
+}
+
+.status {
+    padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;
+}
+.status.online { background-color: #d1fae5; color: var(--success); }
+.status.offline { background-color: #fee2e2; color: var(--danger); }
+
+.card {
+    background: var(--card-bg); padding: 25px; border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); margin-bottom: 30px;
+}
+
+h2 { margin-bottom: 20px; font-size: 1.25rem; border-bottom: 2px solid var(--bg); padding-bottom: 10px; }
+
+/* Grid System */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.input-group { margin-bottom: 15px; }
+.input-group label { display: block; margin-bottom: 5px; font-size: 0.9rem; font-weight: 500; }
+.input-group input, .input-group select, .input-group textarea {
+    width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px;
+    font-size: 0.95rem; transition: border-color 0.2s;
+}
+.input-group input:focus { outline: none; border-color: var(--primary); }
+
+.btn-primary {
+    width: 100%; padding: 12px; background-color: var(--primary); color: white;
+    border: none; border-radius: 6px; font-weight: 600; cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-primary:hover { background-color: var(--primary-dark); }
+
+/* Lista de Cards */
+.cards-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+
+.divida-card {
+    background: white; padding: 20px; border-radius: 8px; border: 1px solid #e5e7eb;
+    position: relative;
+}
+.divida-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.badge { padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; text-transform: uppercase; font-weight: bold; }
+.badge.Pendente { background: #fef3c7; color: #d97706; }
+.badge.Pago { background: #d1fae5; color: #059669; }
+
+.divida-body p { margin-bottom: 5px; font-size: 0.9rem; }
+.divida-valor { font-size: 1.2rem; font-weight: bold; color: var(--primary); margin: 10px 0; }
+
+.btn-delete {
+    background: transparent; color: var(--danger); border: 1px solid var(--danger);
+    padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;
+    margin-top: 10px; width: 100%;
+}
+.btn-delete:hover { background: var(--danger); color: white; }
+
+@media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
